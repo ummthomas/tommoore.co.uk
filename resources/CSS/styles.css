@@ -2275,6 +2275,7 @@ a.home-side-item:hover .link .link-text {
 
 /* 2. Inline link */
 a.brand-badge,
+.type-on-scroll a,
 .testimonial-who a {
   color: inherit;
   text-decoration: underline;
@@ -2285,12 +2286,14 @@ a.brand-badge,
 }
 
 a.brand-badge:hover,
+.type-on-scroll a:hover,
 .testimonial-who a:hover {
   color: var(--brandDark);
   text-decoration-color: currentColor;
 }
 
 a.brand-badge:active,
+.type-on-scroll a:active,
 .testimonial-who a:active {
   opacity: .7;
 }
@@ -2340,6 +2343,7 @@ a.home-side-item:active,
 /* One focus ring for everything interactive */
 .link:focus-visible,
 a.brand-badge:focus-visible,
+.type-on-scroll a:focus-visible,
 .testimonial-who a:focus-visible,
 .site-links a:focus-visible,
 .site-crumbs a:focus-visible,
@@ -3277,6 +3281,48 @@ a.home-card:hover .home-card-video {
   white-space: nowrap;
 }
 
+/* A promotion: the earlier role hangs off the current one, joined by a line from the logo */
+.experience-item--progress {
+  row-gap: 14px;
+}
+
+.experience-item--progress .experience-dates {
+  text-align: right;
+}
+
+.experience-step {
+  position: relative;
+  grid-column: 2;
+  margin: 0;
+  font-family: Inter;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--lowEmph);
+}
+
+.experience-step::before,
+.experience-step::after {
+  content: "";
+  position: absolute;
+  background: #BDBDBD;
+}
+
+.experience-step::before {
+  left: -41px;
+  bottom: 50%;
+  width: 2px;
+  height: 24px;
+}
+
+.experience-step::after {
+  left: -44px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+}
+
 @media (max-width: 575.98px) {
   .experience-item {
     grid-template-columns: 40px minmax(0, 1fr);
@@ -3285,6 +3331,18 @@ a.home-card:hover .home-card-video {
   }
   .experience-dates {
     grid-column: 2;
+  }
+  .experience-item--progress {
+    row-gap: 4px;
+  }
+  .experience-step {
+    margin-top: 10px;
+  }
+  .experience-item--progress .experience-dates {
+    text-align: left;
+  }
+  .experience-step::before {
+    height: 50px;
   }
 }
 
